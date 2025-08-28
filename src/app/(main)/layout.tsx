@@ -21,6 +21,7 @@ import {
   LocateFixed,
   AlertTriangle,
   Siren,
+  LayoutDashboard,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -31,6 +32,7 @@ const navItems = [
   { href: "/risk-assessment", label: "AI Risk Assessment", icon: LocateFixed },
   { href: "/safety-tips", label: "Safety Tips", icon: Shield },
   { href: "/emergency-contacts", label: "Emergency Contacts", icon: Phone },
+  { href: "/admin", label: "Admin Panel", icon: LayoutDashboard },
 ];
 
 export default function MainLayout({
