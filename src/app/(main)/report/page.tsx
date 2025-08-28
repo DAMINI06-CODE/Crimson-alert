@@ -19,7 +19,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { useToast } from "@/hooks/use-toast";
 import { MapPin, Calendar, FileText, Camera, Loader2, Bot, AlertTriangle, ShieldCheck, Activity } from "lucide-react";
 import { useEffect, useState, useTransition } from "react";
-import { analyzeIncident } from "./actions";
+import { analyzeAndSaveIncident } from "./actions";
 import type { IncidentAnalysisOutput } from "@/ai/flows/incident-analysis";
 import { Badge } from "@/components/ui/badge";
 
@@ -68,16 +68,16 @@ export default function ReportPage() {
   function onSubmit(values: ReportFormValues) {
     setAnalysis(null);
     startTransition(async () => {
-        const result = await analyzeIncident({ description: values.description });
+        const result = await analyzeAndSaveIncident(values);
         if (result.success) {
             setAnalysis(result.data);
             toast({
-              title: "Report Submitted & Analyzed",
-              description: "Your report has been analyzed by our AI assistant.",
+              title: "Report Submitted & Saved",
+              description: "Your report has been analyzed and saved to the database.",
             });
         } else {
             toast({
-                title: "Analysis Failed",
+                title: "Processing Failed",
                 description: result.error,
                 variant: "destructive"
             });
@@ -120,7 +120,7 @@ export default function ReportPage() {
       <div>
           <h1 className="text-3xl font-bold tracking-tight">Report an Incident</h1>
           <p className="text-muted-foreground">
-            Describe what happened. Our AI will analyze the report and provide immediate recommendations.
+            Describe what happened. Your report will be saved and analyzed by our AI.
           </p>
         </div>
       <Card>
@@ -207,7 +207,7 @@ export default function ReportPage() {
               />
               <Button type="submit" className="w-full" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {isPending ? 'Analyzing...' : 'Submit and Analyze Report'}
+                {isPending ? 'Processing...' : 'Submit and Save Report'}
               </Button>
             </form>
           </Form>
@@ -217,7 +217,7 @@ export default function ReportPage() {
       {isPending && (
         <div className="text-center p-8 space-y-2">
           <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary" />
-          <p className="font-semibold">AI is analyzing your report...</p>
+          <p className="font-semibold">AI is analyzing and saving your report...</p>
           <p className="text-sm text-muted-foreground">This may take a moment.</p>
         </div>
       )}

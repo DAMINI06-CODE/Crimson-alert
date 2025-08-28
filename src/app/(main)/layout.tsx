@@ -21,13 +21,14 @@ import {
   LocateFixed,
   AlertTriangle,
   Siren,
-  LayoutDashboard,
+  FolderKanban,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: Home },
   { href: "/report", label: "Report Incident", icon: FilePenLine },
+  { href: "/cases", label: "Case Files", icon: FolderKanban },
   { href: "/alerts", label: "Real-time Alerts", icon: AlertTriangle },
   { href: "/risk-assessment", label: "AI Risk Assessment", icon: LocateFixed },
   { href: "/safety-tips", label: "Safety Tips", icon: Shield },
