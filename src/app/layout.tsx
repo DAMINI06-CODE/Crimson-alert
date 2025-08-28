@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { FirebaseAnalyticsProvider } from "@/components/firebase-analytics-provider";
 
 export const metadata: Metadata = {
   title: "Crimson Alert",
@@ -26,8 +27,10 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        {children}
-        <Toaster />
+        <FirebaseAnalyticsProvider>
+          {children}
+          <Toaster />
+        </FirebaseAnalyticsProvider>
       </body>
     </html>
   );
