@@ -8,7 +8,7 @@ const firebaseConfig = {
   "storageBucket": "crimson-alert-3phxq.firebasestorage.app",
   "apiKey": "AIzaSyD_UelMmFJsYG5ry8XGkfxqcWulgHrRb24",
   "authDomain": "crimson-alert-3phxq.firebaseapp.com",
-  "measurementId": "G-MEASUREMENT_ID",
+  "measurementId": "",
   "messagingSenderId": "422733092575"
 };
 
