@@ -6,7 +6,7 @@ import {
   IncidentAnalysisInput,
   IncidentAnalysisOutput,
 } from "@/ai/flows/incident-analysis";
-import { adminDb } from "@/lib/firebase";
+import { adminDb } from "@/lib/firebase/admin";
 import { FieldValue } from "firebase-admin/firestore";
 
 type AnalysisResult = 
